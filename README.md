@@ -4,13 +4,25 @@ SLAPI is a command-line tool that communicates with Spectra Logic tape
 libraries using their LumOS REST API.  This provides a simple way to
 administer and monitor Spectra Logic tape libraries in large data centers.
 
+Prerequisites
+----------------
+
+Build requirements for SLAPI are:
+```bash
+python 3.11+
+java 25 OpenJDK
+automake
+quilt
+curl
+```
+
 Getting Started
 ----------------
 
-In order to use SLAPI, you must have python3.11 installed on your system.
-
     $ make
-    $ pip install src/lumosapi_client .
+    $ pip install src/lumosapi_client . -r src/requirements.txt
+
+SLAPI binary will be generated in `src/slapi`.
 
 Configuration files
 ----------------
