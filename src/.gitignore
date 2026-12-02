@@ -1,9 +1,11 @@
+aclocal.*
 autom4te.cache
 config
+config.*
+configure
+configure.*
 lumosapi_client
+Makefile
 Makefile.in
-aclocal.*
-config*
 slapi
 stamp-h1
-Makefile
