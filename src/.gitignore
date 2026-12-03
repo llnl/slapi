@@ -8,4 +8,5 @@ lumosapi_client
 Makefile
 Makefile.in
 slapi
+slapi.egg-info
 stamp-h1

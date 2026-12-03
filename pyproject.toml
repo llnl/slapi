@@ -1,0 +1,22 @@
+[project]
+name = "slapi"
+version = "2.2.6"
+# lumosapi_client - which is generated through openAPI generator - is a requirement.
+# It must be build & installed before installing SLAPI as a python module.
+dependencies = [
+    "lazy_imports>=1.2.0",
+    "lumosapi_client>=3.1.2",
+    "pandas>=2.2.3",
+    "pydantic>=2.10.6",
+    "pytz>=2024.1",
+    "requests>=2.28.1",
+    "tabulate>=0.10.0"
+]
+
+# Make scripts in src available in the "slapi" pip package.
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+# Make SLAPI executable when venv is activated.
+[project.scripts]
+slapi = "slapi:main"
