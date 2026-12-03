@@ -1094,7 +1094,7 @@ class SpectraLogicAPI:
             dataframe.pop('id')
             self.slapi_print(dataframe)
 
-    def mlmlist(self):
+    def mlmlist(self, offset, limit):
 
         # Enter a context with an instance of the API client
         with lumosapi_client.ApiClient(self.configuration) as api_client:
@@ -1102,7 +1102,7 @@ class SpectraLogicAPI:
             api_instance = lumosapi_client.TFinityApi(api_client)
 
             # Get MLM Records from the library
-            api_response = api_instance.get_mlm()
+            api_response = api_instance.get_mlm(offset=offset, limit=limit)
             json_doc = api_response.to_json()
             dataframe = pandas.json_normalize(json.loads(json_doc), record_path='value')
             dataframe = dataframe.sort_values(by=['currentPartition', 'barcode', 'tapeSerial'])
@@ -1862,6 +1862,14 @@ def main():
     mlmlist_parser = cmdsubparsers.add_parser('mlmlist',
         help='Retrieve a list of MLM records in the library.')
 
+    mlmlist_parser.add_argument('--limit', action='store',
+        help='The maximum numbers of items to return.',
+        const=1000, nargs='?', type=int)
+
+    mlmlist_parser.add_argument('--offset', action='store',
+        help='The number of items to skip before starting to collect the results.',
+        const=0, nargs='?', type=int)
+
     move_parser = cmdsubparsers.add_parser('move',
         help='Move tape cartridges around the library.')
     move_parser.add_argument('partition', action='store',
@@ -2101,7 +2109,7 @@ def main():
             elif args.command == "messages":
                 slapi.messages()
             elif args.command == "mlmlist":
-                slapi.mlmlist()
+                slapi.mlmlist(offset=args.offset, limit=args.limit)
             elif args.command == "move":
                 slapi.move(partition=args.partition, sourcebarcode=args.sourcebarcode, destination=args.destination, wait=args.wait)
             elif args.command == "package":
