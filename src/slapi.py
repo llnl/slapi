@@ -600,7 +600,7 @@ class SpectraLogicAPI:
 
             self.slapi_print(dataframe)
 
-    def dlmlist(self):
+    def dlmlist(self, offset, limit):
 
         # Enter a context with an instance of the API client
         with lumosapi_client.ApiClient(self.configuration) as api_client:
@@ -608,7 +608,7 @@ class SpectraLogicAPI:
             api_instance = lumosapi_client.TFinityApi(api_client)
 
             # Get DLM Records from the library
-            api_response = api_instance.get_dlm()
+            api_response = api_instance.get_dlm(offset=offset,limit=limit)
             json_doc = api_response.to_json()
             dataframe = pandas.json_normalize(json.loads(json_doc), record_path='value')
             #dataframe = dataframe.sort_values(by=['currentPartition', 'barcode', 'tapeSerial'])
@@ -1745,6 +1745,14 @@ def main():
     dlmlist_parser = cmdsubparsers.add_parser('dlmlist',
         help='Retrieve a list of DLM records in the library.')
 
+    dlmlist_parser.add_argument('--limit', action='store',
+        help='The maximum numbers of items to return.',
+        const=1000, nargs='?', type=int)
+
+    dlmlist_parser.add_argument('--offset', action='store',
+        help='The number of items to skip before starting to collect the results.',
+        const=0, nargs='?', type=int)
+
     drivefirmware_parser = cmdsubparsers.add_parser('drivefirmware',
         help='drivefirmware command help.')
     drivefirmware_subparser = drivefirmware_parser.add_subparsers(title="subcommands", dest="subcommand")
@@ -2049,7 +2057,7 @@ def main():
                 cmdparser.print_help()
                 sys.exit(1)
             elif args.command == "dlmlist":
-                slapi.dlmlist()
+                slapi.dlmlist(offset=args.offset, limit=args.limit)
             elif args.command == "drivefirmware":
                 if args.subcommand == "abort":
                     slapi.drivefirmwareabort()
