@@ -1,13 +1,13 @@
 Index: lumosapi_client/README
 ===================================================================
---- /dev/null
-+++ lumosapi_client/README
+--- /dev/null	1970-01-01 00:00:00.000000000 +0000
++++ lumosapi_client/README	2026-12-02 08:50:43.422390603 -0800
 @@ -0,0 +1 @@
 +This is the LLNL patched version of the LumOS client
 Index: lumosapi_client/lumosapi_client/rest.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/rest.py
-+++ lumosapi_client/lumosapi_client/rest.py
+--- lumosapi_client.orig/lumosapi_client/rest.py	2026-12-02 08:50:43.222401659 -0800
++++ lumosapi_client/lumosapi_client/rest.py	2026-12-02 08:50:43.426389918 -0800
 @@ -18,6 +18,7 @@ import re
  import ssl
  
@@ -40,8 +40,8 @@ Index: lumosapi_client/lumosapi_client/rest.py
              pool_args['assert_hostname'] = (
 Index: lumosapi_client/lumosapi_client/models/fru_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/fru_list.py
-+++ lumosapi_client/lumosapi_client/models/fru_list.py
+--- lumosapi_client.orig/lumosapi_client/models/fru_list.py	2026-12-02 08:50:40.846170499 -0800
++++ lumosapi_client/lumosapi_client/models/fru_list.py	2026-12-02 08:50:43.430389788 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.fru import F
  from typing import Optional, Set
  from typing_extensions import Self
@@ -62,8 +62,8 @@ Index: lumosapi_client/lumosapi_client/models/fru_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/package.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/package.py
-+++ lumosapi_client/lumosapi_client/models/package.py
+--- lumosapi_client.orig/lumosapi_client/models/package.py	2026-12-02 08:50:41.614127948 -0800
++++ lumosapi_client/lumosapi_client/models/package.py	2026-12-02 08:50:43.434389750 -0800
 @@ -24,6 +24,8 @@ from lumosapi_client.models.firmware imp
  from typing import Optional, Set
  from typing_extensions import Self
@@ -84,8 +84,8 @@ Index: lumosapi_client/lumosapi_client/models/package.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/datetime_encoder.py
 ===================================================================
---- /dev/null
-+++ lumosapi_client/lumosapi_client/models/datetime_encoder.py
+--- /dev/null	1970-01-01 00:00:00.000000000 +0000
++++ lumosapi_client/lumosapi_client/models/datetime_encoder.py	2026-12-02 08:50:43.436389497 -0800
 @@ -0,0 +1,18 @@
 +# coding: utf-8
 +
@@ -107,8 +107,8 @@ Index: lumosapi_client/lumosapi_client/models/datetime_encoder.py
 +            return super().default(z)
 Index: lumosapi_client/lumosapi_client/models/package_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/package_list.py
-+++ lumosapi_client/lumosapi_client/models/package_list.py
+--- lumosapi_client.orig/lumosapi_client/models/package_list.py	2026-12-02 08:50:41.619127479 -0800
++++ lumosapi_client/lumosapi_client/models/package_list.py	2026-12-02 08:50:43.438389562 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.package impo
  from typing import Optional, Set
  from typing_extensions import Self
@@ -129,8 +129,8 @@ Index: lumosapi_client/lumosapi_client/models/package_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/library_status.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/library_status.py
-+++ lumosapi_client/lumosapi_client/models/library_status.py
+--- lumosapi_client.orig/lumosapi_client/models/library_status.py	2026-12-02 08:50:41.121155152 -0800
++++ lumosapi_client/lumosapi_client/models/library_status.py	2026-12-02 08:50:43.441389204 -0800
 @@ -26,6 +26,8 @@ from lumosapi_client.models.ntp_status i
  from typing import Optional, Set
  from typing_extensions import Self
@@ -151,8 +151,8 @@ Index: lumosapi_client/lumosapi_client/models/library_status.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/task.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/task.py
-+++ lumosapi_client/lumosapi_client/models/task.py
+--- lumosapi_client.orig/lumosapi_client/models/task.py	2026-12-02 08:50:42.174096611 -0800
++++ lumosapi_client/lumosapi_client/models/task.py	2026-12-02 08:50:43.443388874 -0800
 @@ -27,6 +27,8 @@ from lumosapi_client.models.task_types i
  from typing import Optional, Set
  from typing_extensions import Self
@@ -173,8 +173,8 @@ Index: lumosapi_client/lumosapi_client/models/task.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/task_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/task_list.py
-+++ lumosapi_client/lumosapi_client/models/task_list.py
+--- lumosapi_client.orig/lumosapi_client/models/task_list.py	2026-12-02 08:50:42.190095681 -0800
++++ lumosapi_client/lumosapi_client/models/task_list.py	2026-12-02 08:50:43.446389104 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.task import
  from typing import Optional, Set
  from typing_extensions import Self
@@ -195,8 +195,8 @@ Index: lumosapi_client/lumosapi_client/models/task_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/status_message.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/status_message.py
-+++ lumosapi_client/lumosapi_client/models/status_message.py
+--- lumosapi_client.orig/lumosapi_client/models/status_message.py	2026-12-02 08:50:42.034105827 -0800
++++ lumosapi_client/lumosapi_client/models/status_message.py	2026-12-02 08:50:43.448388781 -0800
 @@ -24,6 +24,8 @@ from lumosapi_client.models.severities i
  from typing import Optional, Set
  from typing_extensions import Self
@@ -217,8 +217,8 @@ Index: lumosapi_client/lumosapi_client/models/status_message.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/status_message_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/status_message_list.py
-+++ lumosapi_client/lumosapi_client/models/status_message_list.py
+--- lumosapi_client.orig/lumosapi_client/models/status_message_list.py	2026-12-02 08:50:42.040104601 -0800
++++ lumosapi_client/lumosapi_client/models/status_message_list.py	2026-12-02 08:50:43.450388489 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.status_messa
  from typing import Optional, Set
  from typing_extensions import Self
@@ -239,8 +239,8 @@ Index: lumosapi_client/lumosapi_client/models/status_message_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/library_diagnostic.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/library_diagnostic.py
-+++ lumosapi_client/lumosapi_client/models/library_diagnostic.py
+--- lumosapi_client.orig/lumosapi_client/models/library_diagnostic.py	2026-12-02 08:50:41.045159553 -0800
++++ lumosapi_client/lumosapi_client/models/library_diagnostic.py	2026-12-02 08:50:43.452388291 -0800
 @@ -28,6 +28,8 @@ from lumosapi_client.models.task_types i
  from typing import Optional, Set
  from typing_extensions import Self
@@ -261,8 +261,8 @@ Index: lumosapi_client/lumosapi_client/models/library_diagnostic.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/library_diagnostic_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/library_diagnostic_list.py
-+++ lumosapi_client/lumosapi_client/models/library_diagnostic_list.py
+--- lumosapi_client.orig/lumosapi_client/models/library_diagnostic_list.py	2026-12-02 08:50:41.057159721 -0800
++++ lumosapi_client/lumosapi_client/models/library_diagnostic_list.py	2026-12-02 08:50:43.455388237 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.library_diag
  from typing import Optional, Set
  from typing_extensions import Self
@@ -283,8 +283,8 @@ Index: lumosapi_client/lumosapi_client/models/library_diagnostic_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/mlm_record.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/mlm_record.py
-+++ lumosapi_client/lumosapi_client/models/mlm_record.py
+--- lumosapi_client.orig/lumosapi_client/models/mlm_record.py	2026-12-02 08:50:41.285146060 -0800
++++ lumosapi_client/lumosapi_client/models/mlm_record.py	2026-12-02 08:50:43.457388350 -0800
 @@ -32,6 +32,8 @@ from lumosapi_client.models.mlm_record_r
  from typing import Optional, Set
  from typing_extensions import Self
@@ -305,8 +305,8 @@ Index: lumosapi_client/lumosapi_client/models/mlm_record.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/mlm_record_read_write.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/mlm_record_read_write.py
-+++ lumosapi_client/lumosapi_client/models/mlm_record_read_write.py
+--- lumosapi_client.orig/lumosapi_client/models/mlm_record_read_write.py	2026-12-02 08:50:41.321143960 -0800
++++ lumosapi_client/lumosapi_client/models/mlm_record_read_write.py	2026-12-02 08:50:43.460388061 -0800
 @@ -23,6 +23,8 @@ from typing import Any, ClassVar, Dict,
  from typing import Optional, Set
  from typing_extensions import Self
@@ -327,8 +327,8 @@ Index: lumosapi_client/lumosapi_client/models/mlm_record_read_write.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/mlm_list.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/mlm_list.py
-+++ lumosapi_client/lumosapi_client/models/mlm_list.py
+--- lumosapi_client.orig/lumosapi_client/models/mlm_list.py	2026-12-02 08:50:41.274146608 -0800
++++ lumosapi_client/lumosapi_client/models/mlm_list.py	2026-12-02 08:50:43.462387843 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.mlm_record i
  from typing import Optional, Set
  from typing_extensions import Self
@@ -349,8 +349,8 @@ Index: lumosapi_client/lumosapi_client/models/mlm_list.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/humidity_reading.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/humidity_reading.py
-+++ lumosapi_client/lumosapi_client/models/humidity_reading.py
+--- lumosapi_client.orig/lumosapi_client/models/humidity_reading.py	2026-12-02 08:50:40.960164131 -0800
++++ lumosapi_client/lumosapi_client/models/humidity_reading.py	2026-12-02 08:50:43.465387834 -0800
 @@ -23,6 +23,8 @@ from typing import Any, ClassVar, Dict,
  from typing import Optional, Set
  from typing_extensions import Self
@@ -371,8 +371,8 @@ Index: lumosapi_client/lumosapi_client/models/humidity_reading.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/library_humidity_metrics.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/library_humidity_metrics.py
-+++ lumosapi_client/lumosapi_client/models/library_humidity_metrics.py
+--- lumosapi_client.orig/lumosapi_client/models/library_humidity_metrics.py	2026-12-02 08:50:41.082157451 -0800
++++ lumosapi_client/lumosapi_client/models/library_humidity_metrics.py	2026-12-02 08:50:43.470387598 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.humidity_rea
  from typing import Optional, Set
  from typing_extensions import Self
@@ -393,8 +393,8 @@ Index: lumosapi_client/lumosapi_client/models/library_humidity_metrics.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/library_temperature_metrics.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/library_temperature_metrics.py
-+++ lumosapi_client/lumosapi_client/models/library_temperature_metrics.py
+--- lumosapi_client.orig/lumosapi_client/models/library_temperature_metrics.py	2026-12-02 08:50:41.139154841 -0800
++++ lumosapi_client/lumosapi_client/models/library_temperature_metrics.py	2026-12-02 08:50:43.485386652 -0800
 @@ -23,6 +23,8 @@ from lumosapi_client.models.temperature_
  from typing import Optional, Set
  from typing_extensions import Self
@@ -415,8 +415,8 @@ Index: lumosapi_client/lumosapi_client/models/library_temperature_metrics.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/temperature_reading.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/temperature_reading.py
-+++ lumosapi_client/lumosapi_client/models/temperature_reading.py
+--- lumosapi_client.orig/lumosapi_client/models/temperature_reading.py	2026-12-02 08:50:42.204094681 -0800
++++ lumosapi_client/lumosapi_client/models/temperature_reading.py	2026-12-02 08:50:43.487386528 -0800
 @@ -23,6 +23,8 @@ from typing import Any, ClassVar, Dict,
  from typing import Optional, Set
  from typing_extensions import Self
@@ -437,9 +437,9 @@ Index: lumosapi_client/lumosapi_client/models/temperature_reading.py
      def from_json(cls, json_str: str) -> Optional[Self]:
 Index: lumosapi_client/lumosapi_client/models/license.py
 ===================================================================
---- lumosapi_client.orig/lumosapi_client/models/license.py
-+++ lumosapi_client/lumosapi_client/models/license.py
-@@ -26,6 +26,8 @@ from lumosapi_client.models.license_type
+--- lumosapi_client.orig/lumosapi_client/models/license.py	2026-12-02 08:50:41.157153184 -0800
++++ lumosapi_client/lumosapi_client/models/license.py	2026-12-02 08:50:43.490386256 -0800
+@@ -25,6 +25,8 @@ from lumosapi_client.models.license_feat
  from typing import Optional, Set
  from typing_extensions import Self
  
@@ -448,7 +448,7 @@ Index: lumosapi_client/lumosapi_client/models/license.py
  class License(BaseModel):
      """
      License contains information about the license installed on the library. Licenses are used to enable features in the library.
-@@ -59,7 +61,7 @@ class License(BaseModel):
+@@ -57,7 +59,7 @@ class License(BaseModel):
      def to_json(self) -> str:
          """Returns the JSON representation of the model using alias"""
          # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead

@@ -1,0 +1,11 @@
+aclocal.*
+autom4te.cache
+config
+config.*
+configure
+configure.*
+lumosapi_client
+Makefile
+Makefile.in
+slapi
+stamp-h1

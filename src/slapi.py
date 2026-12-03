@@ -765,7 +765,7 @@ class SpectraLogicAPI:
             # Print the final one
             self.slapi_print(dataframe_fru_info)
 
-    def frus_status(self):
+    def frus_status(self, drive_status=False):
 
         # Enter a context with an instance of the API client
         with lumosapi_client.ApiClient(self.configuration) as api_client:
@@ -783,6 +783,8 @@ class SpectraLogicAPI:
             fru_type = None
             dataframe_fru_status = None
             for index, fru in dataframe.iterrows():
+                if drive_status == False and fru['type'] == "DRIVE":
+                    continue
                 if self.debug:
                     print(f"[DEBUG] Getting FRU status for: {fru['name']}...", file=sys.stderr, flush=True)
 
@@ -1793,7 +1795,9 @@ def main():
         help='Retrieve a list of hardware field replaceable unit metadata currently in the library.')
 
     frus_status_parser = frus_subparser.add_parser('status',
-        help='Retrieve a list of hardware field replaceable unit status currently in the library. (Default if subcommand not specified.)')
+        help='Retrieve a list of hardware field replaceable unit status (excluding drives) currently in the library. (Default if subcommand not specified.)')
+    frus_status_parser.add_argument('--drives', '-D', dest='drives', action='store_true',
+                                    help='Also include the status for each drive in the library.')
 
     humidity_parser = cmdsubparsers.add_parser('humidity',
         help='Get the current humidity reading from the library.')
@@ -2061,7 +2065,7 @@ def main():
                 slapi.freepoolmagazinelist()
             elif args.command == "frus":
                 if args.subcommand is None or args.subcommand == "status":
-                    slapi.frus_status()
+                    slapi.frus_status(drive_status=args.drives)
                 elif args.subcommand == "list":
                     slapi.frus_list()
                 else:
