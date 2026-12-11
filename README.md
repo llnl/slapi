@@ -7,10 +7,10 @@ administer and monitor Spectra Logic tape libraries in large data centers.
 Getting Started
 ----------------
 
-In order to use SLAPI, you must have python3.11 installed on your system.
+In order to use SLAPI, you must have python3.12 installed on your system.
 
     $ make
-    $ pip install src/lumosapi_client .
+    $ pip3.12 install src/lumosapi_client .
 
 Configuration files
 ----------------
