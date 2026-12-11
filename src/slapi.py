@@ -2065,7 +2065,8 @@ def main():
                 slapi.freepoolmagazinelist()
             elif args.command == "frus":
                 if args.subcommand is None or args.subcommand == "status":
-                    slapi.frus_status(drive_status=args.drives)
+                    drive_status = getattr(args, "drive_status", False)
+                    slapi.frus_status(drive_status=drive_status)
                 elif args.subcommand == "list":
                     slapi.frus_list()
                 else:
