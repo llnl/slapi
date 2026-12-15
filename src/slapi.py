@@ -541,6 +541,18 @@ class SpectraLogicAPI:
     #==========================================================================
     # DEFINE COMMAND FUNCTIONS
     #==========================================================================
+    def assignpartition(self, magazine, partition, pool):
+        # Enter a context with an instance of the API client
+        with lumosapi_client.ApiClient(self.configuration) as api_client:
+            partition_assign_instance = lumosapi_client.MoveRequestPartitionAssign(
+                barcode=magazine, dest_partition=partition, dest_pool=pool)
+            # Create an instance of the API class
+            api_instance = lumosapi_client.TFinityApi(api_client)
+            api_response = api_instance.start_partition_assign_move(partition_assign_instance)
+            task_id = api_response.task_id
+            print(api_response)
+            print(f"Partition assignment for {magazine} started. TaskId: {task_id}")
+
     def drivefirmwareabort(self):
         
         # Enter a context with an instance of the API client
@@ -1742,6 +1754,16 @@ def main():
     pwaction.add_argument('--passwd', '-p', dest='passwd_prompt', action='store_true',
                           help='Prompt user for password to Spectra Logic Library.')
 
+    assignpartition_parser = cmdsubparsers.add_parser('assignpartition',
+        help='Assign a magazine to a partition')
+
+    assignpartition_parser.add_argument('magazine', action='store', nargs='?',
+        help='Magazine barcode')
+    assignpartition_parser.add_argument('partition', action='store', nargs='?',
+        help='Partition assigning the magazine to')
+    assignpartition_parser.add_argument('pool', action='store', nargs='?', default='STORAGE',
+        help='The pool the terapack will go in: STORAGE or ENTRY_EXIT. Default=STORAGE')
+
     dlmlist_parser = cmdsubparsers.add_parser('dlmlist',
         help='Retrieve a list of DLM records in the library.')
 
@@ -2040,6 +2062,8 @@ def main():
             if args.command is None:
                 cmdparser.print_help()
                 sys.exit(1)
+            elif args.command == "assignpartition":
+                slapi.assignpartition(magazine=args.magazine, partition=args.partition, pool=args.pool)
             elif args.command == "dlmlist":
                 slapi.dlmlist()
             elif args.command == "drivefirmware":
