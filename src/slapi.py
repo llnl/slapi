@@ -1747,7 +1747,7 @@ def main():
 
     dlmlist_parser.add_argument('--limit', action='store',
         help='The maximum numbers of items to return.',
-        const=1000, nargs='?', type=int)
+        const=500, nargs='?', type=int)
 
     dlmlist_parser.add_argument('--offset', action='store',
         help='The number of items to skip before starting to collect the results.',
